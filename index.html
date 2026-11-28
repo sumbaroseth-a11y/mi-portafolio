@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roseth Sumba · Cineasta y Animadora</title>
+  <meta name="description" content="Portafolio de Roseth Sumba, cineasta y animadora 2D y 3D. Fotografía y papelería vintage, medieval y barroca.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <noscript>
+    <style>
+      .entrada { display: none !important; }
+      .aparece { opacity: 1 !important; transform: none !important; }
+      .calco { opacity: 1 !important; scale: 1 !important; }
+    </style>
+  </noscript>
+
+  <!-- ============ PANTALLA DE ENTRADA ============ -->
+  <div class="entrada" id="entrada">
+    <div class="cortina izq"></div>
+    <div class="cortina der"></div>
+
+    <div class="entrada-marco">
+      <p class="manuscrito">Bienvenidos al atelier de</p>
+      <p class="entrada-nombre">Roseth Sumba</p>
+      <div class="entrada-adorno">❦</div>
+      <p class="entrada-sub">Cineasta · Animadora · Ilustradora</p>
+
+      <button class="sello-boton" id="entrarConMusica" aria-label="Entrar con música de violín">⚜</button>
+      <p class="entrada-ayuda">Toca el sello para entrar con música de violín</p>
+      <button class="entrada-silencio" id="entrarSilencio">Entrar sin sonido</button>
+    </div>
+  </div>
+
+  <!-- Polvo dorado y chispas (canvas) -->
+  <canvas id="polvo"></canvas>
+
+  <!-- Barra de progreso dorada -->
+  <div class="progreso" id="progreso"></div>
+
+  <!-- Botón de música -->
+  <button class="sonido" id="sonido" aria-label="Música de violín" aria-pressed="false" title="Activar música de violín">
+    <span class="nota">♪</span>
+    <span class="ondas"><i></i><i></i><i></i></span>
+  </button>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera">
+    <a href="#inicio" class="logo">Roseth Sumba</a>
+    <button class="menu-btn" aria-label="Abrir menú">☰</button>
+    <nav class="menu">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#servicios">Lo que hago</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#papeleria">Papelería</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ INICIO ============ -->
+    <section id="inicio" class="hero">
+
+      <span class="esq e1">❧</span>
+      <span class="esq e2">❧</span>
+      <span class="esq e3">❧</span>
+      <span class="esq e4">❧</span>
+
+      <!-- Calcomanías (se pueden arrastrar) -->
+      <span class="calco escudo pc" style="left:9%;top:24%;--r:-12deg;--t:5s;--d:0s">👑</span>
+      <span class="calco pc" style="left:17%;top:76%;--r:10deg;--t:6s;--d:.4s">🗝️</span>
+      <span class="calco pc" style="right:8%;top:22%;--r:12deg;--t:5.5s;--d:.2s">🕯️</span>
+      <span class="calco sello pc" style="right:16%;top:76%;--r:-8deg;--t:6.5s;--d:.6s">⚜</span>
+
+      <div class="arco-envoltura">
+        <div class="halo h1"></div>
+        <div class="halo h2"></div>
+        <div class="arco">
+          <!-- Tu foto va en img/retrato.jpg -->
+          <img src="img/retrato.jpg" alt="Retrato de Roseth Sumba" onerror="this.style.display='none'">
+          <span class="arco-adorno">⚜</span>
+        </div>
+      </div>
+
+      <div class="hero-texto">
+        <p class="manuscrito">Bienvenidos a mi atelier</p>
+        <h1>Roseth Sumba</h1>
+        <p class="subtitulo">Cineasta · Animadora 2D &amp; 3D · Ilustradora de papelería</p>
+        <ul class="insignias">
+          <li>Cine</li>
+          <li>Animación 2D</li>
+          <li>Fotografía</li>
+          <li>Papelería</li>
+        </ul>
+        <div class="hero-botones">
+          <a class="boton" href="#trabajos">Ver mis obras</a>
+          <a class="boton boton-claro" href="#contacto">Contáctame</a>
+        </div>
+      </div>
+
+      <a href="#sobre-mi" class="bajar" aria-label="Bajar">⌄</a>
+    </section>
+
+    <!-- ============ CINTA DORADA ============ -->
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta-pista">
+        <span>⚜ Cine ⚜ Animación 2D ⚜ Animación 3D ⚜ Fotografía ⚜ Papelería ⚜ Ilustración ⚜</span>
+        <span>⚜ Cine ⚜ Animación 2D ⚜ Animación 3D ⚜ Fotografía ⚜ Papelería ⚜ Ilustración ⚜</span>
+        <span>⚜ Cine ⚜ Animación 2D ⚜ Animación 3D ⚜ Fotografía ⚜ Papelería ⚜ Ilustración ⚜</span>
+        <span>⚜ Cine ⚜ Animación 2D ⚜ Animación 3D ⚜ Fotografía ⚜ Papelería ⚜ Ilustración ⚜</span>
+      </div>
+    </div>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section id="sobre-mi" class="seccion">
+
+      <span class="calco escudo pc" style="left:1%;top:9%;--r:-8deg;--t:6s">🏰</span>
+      <span class="calco pc" style="right:1%;top:9%;--r:10deg;--t:5s;--d:.3s">🕊️</span>
+      <span class="calco pc" style="left:2%;top:84%;--r:-14deg;--t:5.5s;--d:.5s">🌹</span>
+      <span class="calco pergamino pc" style="right:2%;top:86%;--r:6deg;--t:6.5s">Hecho a mano</span>
+
+      <h2>Sobre mí</h2>
+      <div class="adorno">❦</div>
+
+      <div class="sobre-grid">
+        <div class="sobre-mi-texto">
+          <p>
+            Soy cineasta y animadora 2D y 3D. Doy vida a historias con movimiento,
+            color y mucho detalle. Mi mundo mezcla lo romántico, lo medieval y lo barroco
+            con un toque tierno y vintage.
+          </p>
+          <p>
+            Además, hago fotografía y diseño papelería: pegatinas, láminas y pequeños
+            tesoros de papel, inspirados en manuscritos antiguos, flores y ornamentos
+            de otra época.
+          </p>
+          <ul class="valores">
+            <li>Historias con alma</li>
+            <li>Detalle artesanal</li>
+            <li>Estética de otra época</li>
+          </ul>
+        </div>
+
+           <aside class="cita">
+      <img src="img/Cada obra es una pequeña joya.jpeg" alt="Ilustración de vestido medieval rojo y dorado" style="width: 100%; max-height: 290px; object-fit: cover; border-radius: 999px 999px 10px 10px; border: 2px solid var(--oro); margin-bottom: 1rem;">
+      <p class="manuscrito grande">Cada obra es una pequeña joya.</p>
+      <p class="firma">— ROSETH SUMBA</p>
+    </aside>
+
+      </div>
+
+      <p class="pista">✦ Psst… las calcomanías se pueden mover ✦</p>
+    </section>
+
+    <!-- ============ LO QUE HAGO ============ -->
+   <section id="servicios" class="seccion">
+    <h2>Lo que hago</h2>
+    <div class="adorno">❦</div>
+
+    <div class="servicios">
+        <article class="servicio">
+            <div class="servicio-icono">🎬</div>
+            <h3>Cine</h3>
+            <p>Cortometrajes, videoclips y producciones audiovisuales, desde la idea hasta el montaje final.</p>
+            <button type="button" onclick="abrirGaleria('cine')" class="enlace-filtro" style="background:none; border:none; border-bottom:1px solid var(--oro); cursor:pointer;">Ver trabajos ❯</button>
+        </article>
+
+        <article class="servicio">
+            <div class="servicio-icono">✏</div>
+            <h3>Animación 2D y 3D</h3>
+            <p>Personajes, escenas y mundos con movimiento, color y mucha fantasía.</p>
+            <button type="button" onclick="abrirGaleria('animacion')" class="enlace-filtro" style="background:none; border:none; border-bottom:1px solid var(--oro); cursor:pointer;">Ver trabajos ❯</button>
+        </article>
+
+        <article class="servicio">
+            <div class="servicio-icono">📸</div>
+            <h3>Fotografía</h3>
+            <p>Retratos y fotografía artística con luz suave y atmósfera de otra época.</p>
+            <button type="button" onclick="abrirGaleria('fotografia')" class="enlace-filtro" style="background:none; border:none; border-bottom:1px solid var(--oro); cursor:pointer;">Ver trabajos ❯</button>
+        </article>
+
+        <article class="servicio">
+            <div class="servicio-icono">💌</div>
+            <h3>Papelería</h3>
+            <p>Pegatinas, láminas y papelería con alma vintage, medieval y rococó.</p>
+            <button type="button" onclick="abrirGaleria('papeleria')" class="enlace-filtro" style="background:none; border:none; border-bottom:1px solid var(--oro); cursor:pointer;">Ver trabajos ❯</button>
+        </article>
+    </div>
+</section>
+
+
+        <!-- ============ JARDÍN CUBISTA (archivo canvas.html) ============ -->
+    <section id="jardin" class="seccion">
+      <h2>Jardín de Rosas</h2>
+      <div class="adorno">❦</div>
+
+      <p class="jardin-texto">
+        Un jardín de rosas pintado con formas fragmentadas, a la manera del cubismo.
+        Mueve el cursor para ver la luz y la profundidad, y toca el lienzo para
+        hacer florecer una rosa nueva.
+      </p>
+
+      <div class="lienzo-marco">
+        <iframe src="canvas.html" title="Jardín de rosas cubista" loading="lazy" scrolling="no"></iframe>
+      </div>
+
+      <p class="pista">✦ Toca el lienzo para sembrar una rosa ·
+        <a class="enlace-pista" href="canvas.html" target="_blank">Ver en pantalla completa</a> ✦</p>
+    </section>
+
+    <!-- ============ MI PROCESO ============ -->
+    <section id="proceso" class="seccion">
+      <h2>Mi proceso</h2>
+      <div class="adorno">❦</div>
+
+      <ol class="proceso">
+        <li class="paso">
+          <span class="numero">I</span>
+          <h3>Idea y guion</h3>
+          <p>Todo empieza con una historia, un personaje o una idea que no me deja en paz.</p>
+        </li>
+        <li class="paso">
+          <span class="numero">II</span>
+          <h3>Boceto y paleta</h3>
+          <p>Dibujo, busco referencias y elijo los colores y la atmósfera de cada escena.</p>
+        </li>
+        <li class="paso">
+          <span class="numero">III</span>
+          <h3>Rodaje y animación</h3>
+          <p>Doy vida a la historia con cámara, movimiento y mucha paciencia.</p>
+        </li>
+        <li class="paso">
+          <span class="numero">IV</span>
+          <h3>Montaje y sonido</h3>
+          <p>Edito, ajusto el color y sumo la música para que todo cobre alma.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ PAPELERÍA ============ -->
+    <section id="papeleria" class="seccion seccion-vino">
+
+      <span class="calco pc" style="left:7%;top:9%;--r:-12deg;--t:5s">🌹</span>
+      <span class="calco sello pc" style="right:8%;top:10%;--r:10deg;--t:6s;--d:.3s">⚜</span>
+      <span class="calco pc" style="left:5%;top:90%;--r:8deg;--t:6.5s;--d:.5s">🦢</span>
+      <span class="calco escudo pc" style="right:6%;top:90%;--r:-10deg;--t:5.5s;--d:.2s">🍷</span>
+
+      <h2>Papelería</h2>
+      <div class="adorno">❦</div>
+      <p class="intro">
+        Pegatinas y pequeños tesoros de papel con alma vintage, medieval y rococó.
+      </p>
+
+          <div class="stickers">
+      <figure class="sticker">
+        <img class="zoom" src="img/stikers luli.jpeg" alt="Pegatina Luli">
+        <figcaption>Colección Luli</figcaption>
+      </figure>
+
+      <figure class="sticker">
+        <img class="zoom" src="img/stikers victoria 2 .jpeg" alt="Pegatina Victoria">
+        <figcaption>Época Victoria</figcaption>
+      </figure>
+
+      <figure class="sticker">
+        <img class="zoom" src="img/stikers vino 3 .jpeg" alt="Pegatina Vino">
+        <figcaption>Tesoros Borgoña</figcaption>
+      </figure>
+
+      <figure class="sticker">
+        <img class="zoom" src="img/stikers rostro 4.jpeg" alt="Pegatina Rostro">
+        <figcaption>Retrato de Corte</figcaption>
+      </figure>
+
+      <figure class="sticker">
+        <img class="zoom" src="img/stikers afrodita 5.jpeg" alt="Pegatina Afrodita">
+        <figcaption>Jardín de Afrodita</figcaption>
+      </figure>
+
+      <figure class="sticker">
+        <img class="zoom" src="img/stikers Hayley Purdy 6.jpeg" alt="Pegatina Hayley Purdy">
+        <figcaption>Encanto Rococó</figcaption>
+      </figure>
+
+            <figure class="sticker">
+        <img class="zoom" src="img/stikers perla 7.jpeg" alt="Pegatina Perla">
+        <figcaption>Tesoros de Perla</figcaption>
+      </figure>
+
+      <figure class="sticker">
+        <img class="zoom" src="img/stikers michis 8.jpeg" alt="Pegatina Michis">
+        <figcaption>Michis de Corte</figcaption>
+      </figure>
+
+    </div>
+
+    </section>
+
+    <!-- ============ PREGUNTAS FRECUENTES ============ -->
+    <section id="preguntas" class="seccion">
+      <h2>Preguntas frecuentes</h2>
+      <div class="adorno">❦</div>
+      <p class="manuscrito grande">¿Tienes alguna duda?</p>
+
+      <div class="preguntas">
+        <details class="pregunta">
+          <summary>¿Qué tipo de proyectos realizas?</summary>
+          <p>Realizo cortometrajes, animación 2D y 3D, fotografía y diseño de papelería (pegatinas, láminas y más), no siempre con una estética vintage, medieval y barroca, suelo variar dependiendo de la temática y de lo que me inspira.</p>
+        </details>
+
+        <details class="pregunta">
+          <summary>¿Puedo encargarte un proyecto?</summary>
+          <p>¡Claro! Cuéntame tu idea por WhatsApp o por mis redes y conversamos sobre lo que necesitas, los tiempos y el estilo.</p>
+        </details>
+
+        <details class="pregunta">
+          <summary>¿Haces pegatinas y papelería personalizada?</summary>
+          <p>Sí, puedo diseñar pegatinas y papelería con tu temática o tu marca. Escríbeme con tu idea y te cuento las opciones.</p>
+        </details>
+
+        <details class="pregunta">
+          <summary>¿Cuánto tarda un proyecto?</summary>
+          <p>Depende del tipo de proyecto: un set de pegatinas es muy distinto a un cortometraje. Cuando me cuentes tu idea te doy un tiempo estimado.</p>
+        </details>
+
+        <details class="pregunta">
+          <summary>¿Cómo puedo contactarte?</summary>
+          <p>Por WhatsApp o llamada al 0958 866 922, o por TikTok, Instagram, Facebook y YouTube. Todos los enlaces están justo aquí debajo.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section id="contacto" class="seccion seccion-vino contacto">
+
+      <span class="calco pc" style="left:10%;top:14%;--r:-10deg;--t:5.5s">🕊️</span>
+      <span class="calco pc" style="right:10%;top:16%;--r:12deg;--t:6s;--d:.4s">🗝️</span>
+
+      <h2>Contacto</h2>
+      <div class="adorno">❦</div>
+      <p class="manuscrito grande">¿Creamos algo juntos?</p>
+      <p class="contacto-texto">Escríbeme para colaboraciones, encargos o simplemente para saludar.</p>
+
+      <div class="telefono-tarjeta">
+        <div class="telefono-icono">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="telefono-datos">
+          <span class="etiqueta">Llámame o escríbeme</span>
+          <a class="numero-tel" href="tel:+593958866922">0958 866 922</a>
+        </div>
+        <a class="boton" href="https://wa.me/593958866922?text=Hola%20Roseth%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+
+      <div class="redes">
+
+        <a class="red" href="https://www.tiktok.com/@tu_usuario" target="_blank" rel="noopener">
+          <span class="red-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-4.2-4.2"/><path d="M14 3c.3 2.7 2.1 4.6 5 4.9"/></svg>
+          </span>
+          <span class="red-nombre">TikTok</span>
+        </a>
+
+        <a class="red" href="https://instagram.com/tu_usuario" target="_blank" rel="noopener">
+          <span class="red-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="red-nombre">Instagram</span>
+        </a>
+
+        <a class="red" href="https://facebook.com/tu_pagina" target="_blank" rel="noopener">
+          <span class="red-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </span>
+          <span class="red-nombre">Facebook</span>
+        </a>
+
+        <a class="red" href="https://youtube.com/@tu_canal" target="_blank" rel="noopener">
+          <span class="red-icono">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </span>
+          <span class="red-nombre">YouTube</span>
+        </a>
+
+      </div>
+     <div style="max-width: 620px; margin: 2.5rem auto 0; text-align: left; background: var(--crema); color: var(--cafe); padding: 2rem; border: 2px solid var(--oro); box-shadow: inset 0 0 0 5px var(--crema), inset 0 0 0 6px var(--oro), 0 12px 30px rgba(0,0,0,0.4);">
+  <h3 style="font-family: var(--titulos); color: var(--vino); font-size: 1.4rem; margin-bottom: 0.4rem; text-align: center;">✦ Propuesta de Colaboración ✦</h3>
+  <p style="font-size: 0.9rem; font-style: italic; color: var(--cafe-claro); margin-bottom: 1.2rem; text-align: center;">
+    Nota: Este formulario es únicamente demostrativo para fines académicos y no recopila ni envía datos reales.
+  </p>
+  <form onsubmit="event.preventDefault(); alert('¡Mensaje demostrativo enviado con éxito!');" style="display: flex; flex-direction: column; gap: 1rem;">
+    <div>
+      <label for="vis-nombre" style="font-family: var(--titulos); font-size: 0.85rem; color: var(--vino); display: block; margin-bottom: 4px;">Nombre del visitante:</label>
+      <input type="text" id="vis-nombre" required placeholder="Ej. Camila Andrade" style="width: 100%; padding: 0.65rem; background: var(--beige); color: var(--negro); border: 1px solid var(--oro); font-family: inherit;">
+    </div>
+    <div>
+      <label for="vis-correo" style="font-family: var(--titulos); font-size: 0.85rem; color: var(--vino); display: block; margin-bottom: 4px;">Correo electrónico:</label>
+      <input type="email" id="vis-correo" required placeholder="camila@ejemplo.com" style="width: 100%; padding: 0.65rem; background: var(--beige); color: var(--negro); border: 1px solid var(--oro); font-family: inherit;">
+    </div>
+    <div>
+      <label for="vis-proyecto" style="font-family: var(--titulos); font-size: 0.85rem; color: var(--vino); display: block; margin-bottom: 4px;">Tipo de proyecto de interés:</label>
+      <select id="vis-proyecto" required style="width: 100%; padding: 0.65rem; background: var(--beige); color: var(--negro); border: 1px solid var(--oro); font-family: inherit;">
+        <option value="">-- Selecciona una opción --</option>
+        <option value="cine">Cine y Cortometrajes</option>
+        <option value="animacion">Animación 2D / 3D</option>
+        <option value="papeleria">Papelería e Ilustración</option>
+      </select>
+    </div>
+    <div>
+      <span style="font-family: var(--titulos); font-size: 0.85rem; color: var(--vino); display: block; margin-bottom: 6px;">Modalidad de colaboración:</span>
+      <label style="color: var(--cafe); margin-right: 1rem; cursor: pointer;"><input type="radio" name="modalidad" value="freelance" required> Proyecto Freelance</label>
+      <label style="color: var(--cafe); margin-right: 1rem; cursor: pointer;"><input type="radio" name="modalidad" value="colectivo"> Alianza Creativa</label>
+      <label style="color: var(--cafe); cursor: pointer;"><input type="radio" name="modalidad" value="academico"> Académico</label>
+    </div>
+    <div>
+      <label for="vis-mensaje" style="font-family: var(--titulos); font-size: 0.85rem; color: var(--vino); display: block; margin-bottom: 4px;">Mensaje o propuesta:</label>
+      <textarea id="vis-mensaje" rows="3" required placeholder="Escribe aquí tu idea..." style="width: 100%; padding: 0.65rem; background: var(--beige); color: var(--negro); border: 1px solid var(--oro); font-family: inherit;"></textarea>
+    </div>
+    <button type="submit" class="boton" style="cursor: pointer; align-self: center; margin-top: 0.5rem;">Enviar consulta demostrativa</button>
+  </form>
+</div>
+
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p class="pie-adorno">❦</p>
+    <p>⚜ &copy; <span id="anio"></span> Roseth Sumba · Todos los derechos reservados ⚜</p>
+  </footer>
+
+  <!-- Visor para ampliar imágenes -->
+  <div class="lightbox" id="lightbox">
+    <button class="cerrar" aria-label="Cerrar">✕</button>
+    <img src="" alt="">
+  </div>
+
+  <script src="js/main.js"></script>
+
+
+<!-- VENTANA EMERGENTE (MODAL) DE GALERÍA -->
+<div id="modalGaleria" onclick="if(event.target===this) cerrarGaleria()" style="display:none; position:fixed; inset:0; background:rgba(26, 18, 16, 0.9); z-index:9999; justify-content:center; align-items:center; padding:20px;">
+    <div style="background:var(--crema); border:3px double var(--oro); outline:1px solid var(--oro); outline-offset:6px; max-width:900px; width:100%; max-height:85vh; overflow-y:auto; padding:35px 25px; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.7); text-align:center;">
+        <button type="button" onclick="cerrarGaleria()" style="position:absolute; top:14px; right:16px; background:var(--vino); color:var(--oro-claro); border:1px solid var(--oro); border-radius:50%; width:36px; height:36px; font-size:18px; cursor:pointer;">✕</button>
+        <h2 id="tituloModal" style="font-family:var(--titulos); color:var(--vino); font-size:1.8rem; margin-bottom:6px;">Título</h2>
+        <p id="descModal" style="font-style:italic; color:var(--cafe-claro); margin-bottom:22px;">Descripción</p>
+        <div id="contenedorObras" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px;"></div>
+    </div>
+</div>
+
+<audio id="musicaFondo" src="musica.mp3/musica.mp3.mpeg" loop preload="auto"></audio>
+<script src="js/main.js"></script>
+
+<script>
+    const misGalerias = {
+        cine: {
+            titulo: "✦ Cine y Audiovisual ✦",
+            descripcion: "Cortometrajes, narrativa visual y producciones sonoras.",
+            obras: [
+                { src: "videos/anim2d-1.mp4", nombre: "Cortometraje / Muestra Audiovisual 1" },
+                { src: "videos/animacion 3D 1.mp4", nombre: "Producción Audiovisual 2" }
+            ]
+        },
+        animacion: {
+            titulo: "✦ Animación 2D y 3D ✦",
+            descripcion: "Personajes en movimiento, modelado tridimensional y atmósferas de fantasía.",
+            obras: [
+                { src: "videos/anim2d-1.mp4", nombre: "Animación 2D - Obra 1" },
+                { src: "videos/anim2d-2.mp4", nombre: "Animación 2D - Obra 2" },
+                { src: "videos/animacion 3D 1.mp4", nombre: "Animación 3D - Obra 1" },
+                { src: "videos/animacion 3D 2.mp4", nombre: "Animación 3D - Obra 2" }
+            ]
+        },
+        fotografia: {
+            titulo: "✦ Fotografía Artística ✦",
+            descripcion: "Retratos y composiciones con luz suave y estética de otra época.",
+            obras: [
+                { src: "img/fotografia.jpeg", nombre: "Fotografía Artística" },
+                { src: "img/retrato.jpg", nombre: "Retrato de Estudio" }
+            ]
+        },
+        papeleria: {
+            titulo: "✦ Papelería e Ilustración Vintage ✦",
+            descripcion: "Pegatinas, láminas ilustradas y pequeños tesoros inspirados en manuscritos antiguos.",
+            obras: [
+                { src: "img/papeleria 1.jpeg", nombre: "Lámina Ilustrada I" },
+                { src: "img/papeleria 2.jpeg", nombre: "Lámina Ilustrada II" },
+                { src: "img/papeleria 3.jpeg", nombre: "Lámina Ilustrada III" },
+                { src: "img/papeleria 4.jpeg", nombre: "Lámina Ilustrada IV" },
+                { src: "img/pegatina.jpeg", nombre: "Colección Pegatinas I" },
+                { src: "img/pegatinas 2.jpeg", nombre: "Colección Pegatinas II" },
+                { src: "img/pegatinas 3.jpeg", nombre: "Colección Pegatinas III" }
+            ]
+        }
+    };
+
+    function abrirGaleria(categoria) {
+        const datos = misGalerias[categoria];
+        if (!datos) return;
+
+        document.getElementById("tituloModal").innerText = datos.titulo;
+        document.getElementById("descModal").innerText = datos.descripcion;
+
+        const contenedor = document.getElementById("contenedorObras");
+        contenedor.innerHTML = "";
+
+        datos.obras.forEach(obra => {
+            const tarjeta = document.createElement("div");
+            tarjeta.style.cssText = "background:var(--beige); border:1px solid var(--oro); padding:12px; box-shadow:inset 0 0 0 4px var(--crema), inset 0 0 0 5px var(--oro);";
+            if (obra.src.toLowerCase().endsWith(".mp4")) {
+                tarjeta.innerHTML = `<video src="${obra.src}" controls style="width:100%; border:1px solid var(--oro-oscuro); background:#1a1210;"></video><p style="margin-top:10px; font-family:var(--titulos); font-size:0.9rem; color:var(--vino);">${obra.nombre}</p>`;
+            } else {
+                tarjeta.innerHTML = `<img src="${obra.src}" alt="${obra.nombre}" style="width:100%; height:220px; object-fit:cover; border:1px solid var(--oro-oscuro);"><p style="margin-top:10px; font-family:var(--titulos); font-size:0.9rem; color:var(--vino);">${obra.nombre}</p>`;
+            }
+            contenedor.appendChild(tarjeta);
+        });
+
+        document.getElementById("modalGaleria").style.display = "flex";
+    }
+
+    function cerrarGaleria() {
+        document.getElementById("modalGaleria").style.display = "none";
+        document.querySelectorAll("#contenedorObras video").forEach(v => v.pause());
+    }
+</script>
+</body>
+</html>
